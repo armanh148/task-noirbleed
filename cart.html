@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="">
+    <meta name="author" content="">
+    <link href="https://fonts.googleapis.com/css?family=Poppins:100,200,300,400,500,600,700,800,900&display=swap" rel="stylesheet">
+
+    <title>NoirBleed - Shopping Cart</title>
+    <link rel="icon" href="Noir.png">
+
+    <!-- Bootstrap core CSS -->
+    <link href="vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Additional CSS Files -->
+    <link rel="stylesheet" href="assets/css/fontawesome.css">
+    <link rel="stylesheet" href="assets/css/templatemo-sixteen.css">
+    <link rel="stylesheet" href="assets/css/owl.css">
+
+    <style>
+      .cart-container {
+        padding: 80px 0;
+        background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        min-height: 100vh;
+      }
+
+      .cart-wrapper {
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 20px;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+        backdrop-filter: blur(10px);
+        margin: 0 auto;
+        max-width: 1200px;
+      }
+
+      .cart-header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 40px 30px;
+        text-align: center;
+      }
+
+      .cart-header h1 {
+        font-size: 2.8rem;
+        font-weight: 700;
+        margin-bottom: 10px;
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+      }
+
+      .cart-header span {
+        font-size: 1.2rem;
+        opacity: 0.9;
+      }
+
+      .cart-content {
+        padding: 50px;
+      }
+
+      .cart-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 30px;
+        background: white;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      }
+
+      .cart-table th {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 20px 15px;
+        text-align: left;
+        font-weight: 600;
+        font-size: 1rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      .cart-table td {
+        padding: 25px 15px;
+        border-bottom: 1px solid #f1f3f4;
+        vertical-align: middle;
+        transition: all 0.3s ease;
+      }
+
+      .cart-table tr:hover td {
+        background-color: #f8f9ff;
+      }
+
+      .cart-item-image {
+        width: 90px;
+        height: 90px;
+        object-fit: cover;
+        border-radius: 12px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s ease;
+      }
+
+      .cart-item-image:hover {
+        transform: scale(1.05);
+      }
+
+      .quantity-controls {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+      }
+
+      .quantity-btn {
+        width: 35px;
+        height: 35px;
+        border: 2px solid #667eea;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border-radius: 50%;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 16px;
+        font-weight: bold;
+        transition: all 0.3s ease;
+      }
+
+      .quantity-btn:hover {
+        transform: scale(1.1);
+        box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+      }
+
+      .quantity-input {
+        width: 60px;
+        text-align: center;
+        border: 2px solid #e1e8ed;
+        border-radius: 25px;
+        padding: 8px 12px;
+        font-size: 14px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+      }
+
+      .quantity-input:focus {
+        outline: none;
+        border-color: #667eea;
+      }
+
+      .remove-btn {
+        background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+        color: white;
+        border: none;
+        border-radius: 50%;
+        width: 35px;
+        height: 35px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        transition: all 0.3s ease;
+      }
+
+      .remove-btn:hover {
+        transform: scale(1.1);
+        box-shadow: 0 5px 15px rgba(231, 76, 60, 0.4);
+      }
+
+      .cart-summary {
+        background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+      }
+
+      .cart-summary h4 {
+        color: #2c3e50;
+        font-weight: 700;
+        margin-bottom: 25px;
+        text-align: center;
+        font-size: 1.5rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+
+      .summary-item {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 15px;
+        font-size: 16px;
+        padding: 12px 0;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+        align-items: center;
+      }
+
+      .summary-item:last-child {
+        border-bottom: none;
+      }
+
+      .total {
+        font-weight: 800;
+        font-size: 20px;
+        color: #e74c3c;
+        border-top: 3px solid #e74c3c;
+        padding-top: 15px;
+        margin-top: 15px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      .checkout-btn {
+        background: linear-gradient(135deg, #27ae60 0%, #2ecc71 100%);
+        color: white;
+        border: none;
+        border-radius: 30px;
+        padding: 18px 35px;
+        font-size: 18px;
+        font-weight: 700;
+        cursor: pointer;
+        width: 100%;
+        margin-top: 30px;
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        box-shadow: 0 8px 25px rgba(39, 174, 96, 0.4);
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+      }
+
+      .checkout-btn::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+        transition: left 0.5s;
+      }
+
+      .checkout-btn:hover::before {
+        left: 100%;
+      }
+
+      .checkout-btn:hover {
+        transform: translateY(-3px) scale(1.02);
+        box-shadow: 0 15px 35px rgba(39, 174, 96, 0.6);
+        background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%);
+      }
+
+      .checkout-btn:active {
+        transform: translateY(-1px) scale(0.98);
+      }
+
+      .continue-shopping-btn {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border: 2px solid transparent;
+        border-radius: 30px;
+        padding: 15px 30px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        width: 100%;
+        margin-top: 20px;
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        box-shadow: 0 6px 20px rgba(102, 126, 234, 0.3);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .continue-shopping-btn::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+        transition: left 0.5s;
+      }
+
+      .continue-shopping-btn:hover::before {
+        left: 100%;
+      }
+
+      .continue-shopping-btn:hover {
+        transform: translateY(-3px) scale(1.02);
+        box-shadow: 0 12px 30px rgba(102, 126, 234, 0.5);
+        background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+        border-color: rgba(102, 126, 234, 0.5);
+      }
+
+      .continue-shopping-btn:active {
+        transform: translateY(-1px) scale(0.98);
+      }
+
+      .button-icon {
+        font-size: 18px;
+        transition: transform 0.3s ease;
+      }
+
+      .checkout-btn:hover .button-icon,
+      .continue-shopping-btn:hover .button-icon {
+        transform: translateX(3px);
+      }
+
+      /* Responsive button styles */
+      @media (max-width: 768px) {
+        .checkout-btn {
+          padding: 16px 25px;
+          font-size: 16px;
+          margin-top: 25px;
+        }
+
+        .continue-shopping-btn {
+          padding: 14px 25px;
+          font-size: 15px;
+          margin-top: 15px;
+        }
+
+        .button-icon {
+          font-size: 16px;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .checkout-btn {
+          padding: 14px 20px;
+          font-size: 15px;
+          letter-spacing: 1px;
+        }
+
+        .continue-shopping-btn {
+          padding: 12px 20px;
+          font-size: 14px;
+        }
+
+        .button-icon {
+          font-size: 14px;
+        }
+      }
+
+      .empty-cart {
+        text-align: center;
+        padding: 80px 40px;
+        color: #7f8c8d;
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        margin: 0 auto;
+        max-width: 500px;
+      }
+
+      .empty-cart i {
+        font-size: 80px;
+        color: #bdc3c7;
+        margin-bottom: 25px;
+        opacity: 0.7;
+      }
+
+      .empty-cart h3 {
+        font-size: 2rem;
+        font-weight: 600;
+        margin-bottom: 15px;
+        color: #2c3e50;
+      }
+
+      .empty-cart p {
+        font-size: 1.1rem;
+        margin-bottom: 30px;
+      }
+
+      .empty-cart .filled-button {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border: none;
+        border-radius: 25px;
+        padding: 15px 30px;
+        font-size: 16px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        transition: all 0.3s ease;
+        color: white;
+        text-decoration: none;
+        display: inline-block;
+      }
+
+      .empty-cart .filled-button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+      }
+
+      .product-name {
+        font-weight: 600;
+        color: #2c3e50;
+        font-size: 1.1rem;
+        margin-bottom: 5px;
+      }
+
+      .product-price {
+        color: #e74c3c;
+        font-weight: 600;
+        font-size: 1rem;
+      }
+
+      .subtotal-price {
+        color: #27ae60;
+        font-weight: 700;
+        font-size: 1.1rem;
+      }
+
+      @media (max-width: 768px) {
+        .cart-content {
+          padding: 20px;
+        }
+
+        .cart-header h1 {
+          font-size: 2rem;
+        }
+
+        .cart-header {
+          padding: 30px 20px;
+        }
+
+        .cart-table th,
+        .cart-table td {
+          padding: 15px 8px;
+        }
+
+        .cart-item-image {
+          width: 70px;
+          height: 70px;
+        }
+      }
+    </style>
+  <body>
+
+    <!-- ***** Preloader Start ***** -->
+    <div id="preloader">
+        <div class="jumper">
+            <div></div>
+            <div></div>
+            <div></div>
+        </div>
+    </div>  
+    <!-- ***** Preloader End ***** -->
+
+    <!-- Header -->
+    <header class="">
+      <nav class="navbar navbar-expand-lg">
+        <div class="container">
+          <a class="navbar-brand" href="index.html"><h2>Noir <em>Bleed</em></h2></a>
+          <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="navbarResponsive">
+            <ul class="navbar-nav ml-auto">
+              <li class="nav-item">
+                <a class="nav-link" href="index.html">Home</a>
+              </li> 
+              <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                  Products
+                </a>
+                <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+                  <a class="dropdown-item" href="men.html">Men</a>
+                  <a class="dropdown-item" href="women.html">Women</a>
+                </div>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="about.html">About Us</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="contact.html">Contact Us</a>
+              </li>
+              <li class="nav-item active">
+                <a class="nav-link" href="cart.html" id="cart-icon">
+                  <i class="fa fa-shopping-cart"></i>
+                  <span class="cart-count-badge">0</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Page Content -->
+    <div class="page-heading header-text">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-12">
+            <h1>Shopping Cart</h1>
+            <span>Review and manage your items</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cart-container">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-12">
+            <div id="cart-content">
+              <!-- Cart items will be dynamically loaded here -->
+              <div class="empty-cart">
+                <i class="fa fa-shopping-cart"></i>
+                <h3>Your cart is empty</h3>
+                <p>Looks like you haven't added any items to your cart yet.</p>
+                <a href="products.html" class="filled-button">Continue Shopping</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <div class="container">
+        <div class="row">
+          <div class="col-md-12">
+            <div class="inner-content">
+              <p>Copyright &copy; 2025, NoirBleed-Exclusive Designs.
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Bootstrap core JavaScript -->
+    <script src="vendor/jquery/jquery.min.js"></script>
+    <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Additional Scripts -->
+    <script src="assets/js/custom.js"></script>
+    <script src="assets/js/owl.js"></script>
+    <script src="assets/js/slick.js"></script>
+    <script src="assets/js/isotope.js"></script>
+    <script src="assets/js/accordions.js"></script>
+
+    <script>
+      // Cart functionality
+      $(document).ready(function() {
+        loadCartItems();
+        updateCartCount();
+
+        // Load cart items from localStorage
+        function loadCartItems() {
+          const cartItems = JSON.parse(localStorage.getItem('cartItems')) || [];
+          
+          if (cartItems.length === 0) {
+            $('#cart-content').html(`
+              <div class="empty-cart">
+                <i class="fa fa-shopping-cart"></i>
+                <h3>Your cart is empty</h3>
+                <p>Looks like you haven't added any items to your cart yet.</p>
+                <a href="products.html" class="filled-button">Continue Shopping</a>
+              </div>
+            `);
+            return;
+          }
+
+          let cartHTML = `
+            <div class="row">
+              <div class="col-md-8">
+                <div class="table-responsive">
+                  <table class="cart-table">
+                    <thead>
+                      <tr>
+                        <th>Product</th>
+                        <th>Price</th>
+                        <th>Quantity</th>
+                        <th>Subtotal</th>
+                        <th></th>
+                      </tr>
+                    </thead>
+                    <tbody>
+          `;
+
+          let total = 0;
+
+          cartItems.forEach((item, index) => {
+            const subtotal = item.price * item.quantity;
+            total += subtotal;
+
+            cartHTML += `
+              <tr>
+                <td>
+                  <div class="d-flex align-items-center">
+                    <img src="${item.image}" alt="${item.name}" class="cart-item-image mr-3">
+                    <div>
+                      <h6>${item.name}</h6>
+                    </div>
+                  </div>
+                </td>
+                <td>$${item.price.toFixed(2)}</td>
+                <td>
+                  <div class="quantity-controls">
+                    <button class="quantity-btn" onclick="updateQuantity(${index}, -1)">-</button>
+                    <input type="number" class="quantity-input" value="${item.quantity}" min="1" 
+                           onchange="updateQuantityInput(${index}, this.value)">
+                    <button class="quantity-btn" onclick="updateQuantity(${index}, 1)">+</button>
+                  </div>
+                </td>
+                <td>$${subtotal.toFixed(2)}</td>
+                <td>
+                  <button class="remove-btn" onclick="removeFromCart(${index})">
+                    <i class="fa fa-trash"></i>
+                  </button>
+                </td>
+              </tr>
+            `;
+          });
+
+          const shipping = total > 0 ? 5.00 : 0;
+          const grandTotal = total + shipping;
+
+          cartHTML += `
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="cart-summary">
+                  <h4>Order Summary</h4>
+                  <div class="summary-item">
+                    <span>Subtotal:</span>
+                    <span>$${total.toFixed(2)}</span>
+                  </div>
+                  <div class="summary-item">
+                    <span>Shipping:</span>
+                    <span>$${shipping.toFixed(2)}</span>
+                  </div>
+                  <div class="summary-item total">
+                    <span>Total:</span>
+                    <span>$${grandTotal.toFixed(2)}</span>
+                  </div>
+                  <button class="checkout-btn" onclick="checkout()">
+                    Proceed to Checkout
+                    <i class="fa fa-arrow-right button-icon"></i>
+                  </button>
+                  <a href="products.html" class="continue-shopping-btn">
+                    Continue Shopping
+                    <i class="fa fa-shopping-cart button-icon"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+          `;
+
+          $('#cart-content').html(cartHTML);
+        }
+
+        // Update cart count badge
+        function updateCartCount() {
+          const cartItems = JSON.parse(localStorage.getItem('cartItems')) || [];
+          const totalItems = cartItems.reduce((sum, item) => sum + item.quantity, 0);
+          $('.cart-count-badge').text(totalItems);
+        }
+
+        // Update quantity with buttons
+        window.updateQuantity = function(index, change) {
+          const cartItems = JSON.parse(localStorage.getItem('cartItems')) || [];
+          cartItems[index].quantity += change;
+          
+          if (cartItems[index].quantity < 1) {
+            cartItems[index].quantity = 1;
+          }
+          
+          localStorage.setItem('cartItems', JSON.stringify(cartItems));
+          loadCartItems();
+          updateCartCount();
+        }
+
+        // Update quantity with input
+        window.updateQuantityInput = function(index, value) {
+          const quantity = parseInt(value);
+          if (isNaN(quantity) || quantity < 1) return;
+          
+          const cartItems = JSON.parse(localStorage.getItem('cartItems')) || [];
+          cartItems[index].quantity = quantity;
+          localStorage.setItem('cartItems', JSON.stringify(cartItems));
+          loadCartItems();
+          updateCartCount();
+        }
+
+        // Remove item from cart
+        window.removeFromCart = function(index) {
+          const cartItems = JSON.parse(localStorage.getItem('cartItems')) || [];
+          cartItems.splice(index, 1);
+          localStorage.setItem('cartItems', JSON.stringify(cartItems));
+          loadCartItems();
+          updateCartCount();
+        }
+
+        // Checkout function
+        window.checkout = function() {
+          alert('Thank you for your order! This would proceed to payment processing in a real application.');
+          localStorage.removeItem('cartItems');
+          loadCartItems();
+          updateCartCount();
+        }
+      });
+    </script>
+
+  </body>
+
+</html>
